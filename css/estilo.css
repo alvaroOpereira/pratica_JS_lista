@@ -1,0 +1,335 @@
+/*{
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #d8d8d8;
+    margin: 0;
+    padding: 0;
+}
+
+h1{
+    text-align: center;
+    font-size: 3rem;
+}
+
+header{
+    display: flex;
+    flex-flow: row wrap;
+    width: 90%;
+    /*border: 1px solid red;
+    margin: auto auto;
+    align-items: center;
+}
+
+input{
+    height: 120px;
+    font-size: 2rem;
+    width: 80%;
+    padding-left: 10%;  
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+
+}
+
+button.add{
+    height: 120px;
+    width: 20%;
+    font-size: 1.5rem;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+main{
+    width: 90%;
+    margin: auto auto;
+    display: flex;
+    flex-flow: row wrap;
+    /*border: 1px solid blue;
+    padding-top: 40px ;
+}
+
+.item{
+    width: 100%;
+    height: 80px;
+    background: white;
+    justify-content: center;
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(119, 118, 118, 0.2);
+    margin-bottom: 2%;
+    cursor:crosshair;
+}
+
+.item.clicado{
+    background: rgba(132, 245, 138, 0.658);
+    text-decoration: line-through;
+}
+
+.item.clicado .item-nome{
+    color: gray;
+    font-weight: normal;
+    font-style: italic;
+}
+
+.item-icone{
+   flex: 20%;
+   /*border: 1px solid orangered;
+   text-align: center;
+   font-size: 2rem;
+}
+.item-nome{
+    flex: 55%;
+    /*border: 1px solid deeppink;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+.item-botao{
+    flex: 25%;
+    /*border: 1px solid green;
+}
+
+.delete{
+    background: red;
+    color: white;
+    border: none;
+    padding: 10px;
+    height: 80px;
+    width: 100%;
+    margin-bottom: 2%;
+}
+
+.mdi-check-circle{
+    color: green;
+}*/
+/* Reset básico e variáveis de cor */
+:root{
+    --bg-1: #eef2f6;
+    --bg-2: #f7fafc;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --accent-2: #06b6d4;
+    --success: #16a34a;
+    --danger: #ef4444;
+    --glass: rgba(255,255,255,0.7);
+    --shadow-lg: 0 10px 30px rgba(16,24,40,0.08);
+    --shadow-sm: 0 4px 12px rgba(16,24,40,0.06);
+}
+
+*{
+    box-sizing: border-box;;
+}
+
+html,body{
+    height: 100%;
+    margin: 0 ;
+    padding: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    color: #0f172a;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;;
+}
+
+/* Layout centralizado */
+.container{
+    max-width: 920px;
+    margin: 48px auto;
+    padding: 24px;
+}
+
+/* Título */
+h1{
+    text-align: center;
+    font-size: 2rem;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+    color: #0b1220;
+    font-weight: 700;
+}
+
+/* Header: barra de input e botão */
+header{
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    align-items: center;
+    margin-bottom: 18px;
+    background: transparent;
+}
+
+/* Input estilizado */
+input{
+    height: 64px;
+    font-size: 1.125rem;
+    flex: 1 1 auto;
+    padding: 0 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(15,23,42,0.08);
+    background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.7));
+    box-shadow: var(--shadow-sm);
+    outline: none;
+    transition: box-shadow .18s ease, transform .12s ease, border-color .12s ease;
+}
+
+/* focus elegante */
+input:focus{
+    box-shadow: 0 6px 18px rgba(37,99,235,0.12);
+    border-color: rgba(37,99,235,0.85);
+    transform: translateY(-1px);
+}
+
+/* Botão adicionar */
+button.add{
+    height: 64px;
+    width: 160px;
+    font-size: 1rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(37,99,235,0.18);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+button.add:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(37,99,235,0.16);
+}
+
+button.add:active{
+    transform: translateY(-1px);
+}
+
+/* Main: lista com grid para fluidez */
+main{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+/* Item (card) */
+.item{
+    width: 100%;
+    min-height: 72px;
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    cursor: default;
+    user-select: none;
+}
+
+.item:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(16,24,40,0.06);
+}
+
+/* estado clicado (concluído) */
+.item.clicado{
+    background: linear-gradient(90deg, rgba(229,245,233,0.9), rgba(255,255,255,0.7));
+    text-decoration: line-through;
+    opacity: 0.95;
+}
+
+/* Nome e ícone com proporções modernas */
+.item-icone{
+    flex: 0 0 48px;
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-nome{
+    flex: 1 1 auto;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f172a;
+    text-align: left;
+    word-break: break-word;
+}
+
+/* estilo quando clicado */
+.item.clicado .item-nome{
+    color: var(--muted);
+    font-weight: 500;
+    font-style: italic;
+}
+
+/* Área do botão de ação */
+.item-botao{
+    flex: 0 0 120px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Botão delete mais discreto */
+.delete{
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid rgba(239,68,68,0.12);
+    padding: 8px 12px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .12s ease, transform .08s ease, box-shadow .12s ease;
+    font-weight: 600;
+}
+
+.delete:hover{
+    background: rgba(239,68,68,0.06);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(239,68,68,0.06);
+}
+
+/* ícone de check */
+.mdi-check-circle{
+    color: var(--success);
+    font-size: 1.25rem;
+}
+
+/* estado vazio */
+.empty-state{
+    text-align: center;
+    color: var(--muted);
+    padding: 36px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    font-weight: 500;
+}
+
+/* Responsividade */
+@media (max-width: 640px){
+    .container{
+        margin: 20px;
+        padding: 16px;
+    }
+
+    input{ height: 56px; font-size: 1rem; }
+    button.add{ height: 56px; width: 120px; font-size: 0.95rem; }
+    .item{ min-height: 64px; padding: 10px; border-radius: 10px; }
+    .item-botao{ flex: 0 0 100px; }
+}
